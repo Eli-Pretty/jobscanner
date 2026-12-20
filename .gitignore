@@ -1,0 +1,7 @@
+resume.*
+seen.json
+seen.tmp
+preview.html
+jobscanner.log
+.DS_Store
+__pycache__/

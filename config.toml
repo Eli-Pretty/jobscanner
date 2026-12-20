@@ -1,0 +1,28 @@
+# A role with any of these in its title is listed under "Best matches".
+# Edit these to suit you. Nothing is hidden for failing to match.
+interests = ["software", "developer", "full stack", "backend", "frontend", "web", "mobile", "machine learning"]
+
+# Skills to match on top of those found in your resume.
+extra_skills = []
+
+# Roles with any of these in the title are dropped.
+exclude_titles = ["phd", "ph.d", "doctoral", "postdoctoral", "postdoc"]
+
+# How far back the very first digest looks.
+first_run_days = 30
+
+# Employers checked directly. The name is the last part of the company's job board URL:
+# boards.greenhouse.io/NAME, jobs.lever.co/NAME or jobs.ashbyhq.com/NAME
+[boards]
+greenhouse = [
+  "hootsuite", "faire", "instacart", "tenstorrent", "geotab", "d2l", "stripe", "databricks", "coinbase",
+  "robinhood", "okta", "mongodb", "reddit", "pinterest", "datadog", "asana", "affirm", "twilio", "lyft",
+  "doordashcanada", "verkada", "samsara", "anthropic", "stackadapt", "later", "unbounce", "questrade",
+  "pagerduty", "workleap", "roblox", "brex", "block",
+]
+lever = ["waabi", "pointclickcare", "achievers", "kepler", "mirego"]
+ashby = [
+  "wealthsimple", "cohere", "1password", "lightspeedhq", "neofinancial", "float", "jobber", "thinkific",
+  "trulioo", "ramp", "openai", "sentry", "cerebras", "ideogram", "safe", "klue", "7shifts", "loopio",
+  "hopper", "replicant", "benevity",
+]

@@ -1,0 +1,47 @@
+name: Job digest
+
+on:
+  schedule:
+    # 7:43 and 17:43 in Alberta (UTC-6). Off the hour because GitHub delays jobs at busy times.
+    - cron: "43 13 * * *"
+    - cron: "43 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save seen.json on the "state" branch
+
+concurrency:
+  group: digest
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Edmonton
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Load jobs already sent
+        run: |
+          branch="$(git ls-remote --heads origin state)"
+          if [ -n "$branch" ]; then
+            git fetch --depth=1 origin state
+            git show FETCH_HEAD:seen.json > seen.json
+          fi
+
+      - name: Send digest
+        env:
+          JOBSCANNER_EMAIL: ${{ secrets.JOBSCANNER_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+        run: pipx run uv run jobscanner.py
+
+      - name: Save jobs already sent
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob="$(git hash-object -w seen.json)"
+          tree="$(printf '100644 blob %s\tseen.json\n' "$blob" | git mktree)"
+          commit="$(git commit-tree "$tree" -m "Update sent jobs")"
+          git push --force origin "$commit:refs/heads/state"
